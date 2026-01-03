@@ -1,0 +1,53 @@
+# Maven
+backend/target/
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.class
+*.log
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+*.properties.local
+
+# Docker
+docker-compose.override.yml
+
+# Secrets and credentials (DO NOT COMMIT)
+configure-aws-secrets.bat
+configure-aws-secrets.sh
+configure-secrets.bat
+configure-secrets.sh
+*.key
+*.pem
+secrets/
+credentials/
+
+GIT_COMMIT_GUIDE.md
+POWERSHELL_USAGE.md
+QUICK_COMMIT.md
+git-commit-assistant.bat
+git-commit-assistant.ps1
+git-commit-assistant.sh
+git-commit-simple.ps1
+
+

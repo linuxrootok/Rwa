@@ -1,0 +1,54 @@
+# Gitleaks configuration for secrets detection
+title = "User Management System - Secrets Detection"
+
+[extend]
+# Use default rules
+useDefault = true
+
+# Additional patterns to detect
+[[rules]]
+id = "custom-jwt-secret"
+description = "JWT Secret Key"
+regex = '''(?i)(jwt[_-]?secret|jwt[_-]?key)\s*[=:]\s*['"]?([a-zA-Z0-9+/=]{32,})['"]?'''
+tags = ["secret", "jwt", "authentication"]
+
+[[rules]]
+id = "custom-db-password"
+description = "Database Password in Code"
+regex = '''(?i)(db[_-]?password|database[_-]?password|mysql[_-]?password)\s*[=:]\s*['"]?([^'";\s]{8,})['"]?'''
+tags = ["secret", "database", "password"]
+
+[[rules]]
+id = "custom-redis-password"
+description = "Redis Password in Code"
+regex = '''(?i)(redis[_-]?password|redis[_-]?auth)\s*[=:]\s*['"]?([^'";\s]{8,})['"]?'''
+tags = ["secret", "redis", "password"]
+
+# Exclude patterns (false positives)
+[allowlist]
+description = "Allowlist for known false positives"
+paths = [
+    '''\.git/''',
+    '''node_modules/''',
+    '''target/''',
+    '''dist/''',
+    '''\.env\.example''',
+    '''\.env\.template''',
+    '''README\.md''',
+    '''\.md$''',
+    '''test/''',
+    '''__tests__/''',
+    '''\.test\.''',
+    '''\.spec\.''',
+]
+
+[allowlist.regexes]
+description = "Regex patterns to allowlist"
+regexes = [
+    '''example[_-]?password''',
+    '''test[_-]?secret''',
+    '''dummy[_-]?key''',
+    '''placeholder''',
+    '''your[_-]?.*[_-]?here''',
+]
+

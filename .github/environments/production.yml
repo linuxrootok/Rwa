@@ -1,0 +1,20 @@
+# Production Environment Configuration
+# This file defines the production environment settings
+
+name: production
+url: https://example.com
+
+# Protection rules (configured in GitHub UI)
+# These should be set up in GitHub repository settings:
+# Settings > Environments > production
+#
+# Recommended settings:
+# - Required reviewers: 2+ (at least one from senior team)
+# - Wait timer: 5 minutes (optional, for last-minute cancellation)
+# - Deployment branches: Only main branch
+
+# Deployment branches
+deployment_branch_policy:
+  protected_branches: true
+  custom_branch_policies: false
+

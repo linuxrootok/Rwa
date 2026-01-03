@@ -1,0 +1,18 @@
+# Development Environment Configuration
+# This file defines the development environment settings
+
+name: development
+url: http://dev.example.com
+
+# Protection rules (optional - can be configured in GitHub UI)
+# protection_rules:
+#   - type: required_reviewers
+#     reviewers: ["dev-team"]
+#   - type: wait_timer
+#     minutes: 0
+
+# Deployment branches
+deployment_branch_policy:
+  protected_branches: false
+  custom_branch_policies: true
+
